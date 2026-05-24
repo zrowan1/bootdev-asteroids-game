@@ -41,18 +41,18 @@ def main():
             if event.type == pygame.QUIT:
                 return
         
-        for rock in asteroids:
-            if rock.collides_with(player):
+        for asteroid in asteroids:
+            if asteroid.collides_with(player):
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
 
-        for rock in asteroids:
+        for asteroid in asteroids:
             for shot in shots:
-                if shot.collides_with(rock):
+                if shot.collides_with(asteroid):
                     log_event("asteroid_shot")
                     shot.kill()
-                    rock.kill()
+                    asteroid.split()
         
         screen.fill("black")
         for thing in drawable:
